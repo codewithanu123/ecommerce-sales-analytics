@@ -2,9 +2,11 @@
 
 Exploratory analysis of two years of e-commerce transactions — revenue trends, category/regional performance, RFM customer segmentation, and cohort retention — built with pandas, seaborn, and matplotlib.
 
+![CI](https://github.com/codewithanu123/ecommerce-sales-analytics/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?logo=pandas&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/codewithanu123/ecommerce-sales-analytics/blob/main/notebooks/sales_analysis.ipynb)
 
 ## About this project
 
@@ -37,10 +39,47 @@ Pulled directly from the executed notebook (`notebooks/sales_analysis.ipynb`), o
 
 (Full charts, the RFM quadrant scatter, and the cohort retention heatmap are in the notebook.)
 
+## 📊 Key Visualizations
+
+Charts below are extracted directly from the executed notebook's cell outputs (`notebooks/images/`), not redrawn or edited.
+
+### Monthly Revenue Trend
+
+![Monthly revenue trend](notebooks/images/monthly_revenue_trend.png)
+
+Shaded bands mark November/December of each year — the holiday spike is visible in both years and drives Q4 to **32.4%** of annual revenue (Nov+Dec alone: **25.6%**).
+
+### Revenue & Average Order Value by Category
+
+![Revenue and average order value by category](notebooks/images/category_breakdown.png)
+
+Electronics generates **61.1%** of total revenue on relatively few orders, with an average order value (**$787.94**) roughly 3-6x every other category — a small-order-count, outsized-revenue pattern.
+
+### RFM Segmentation: Recency vs. Frequency
+
+![RFM segmentation scatter plot](notebooks/images/rfm_segmentation_scatter.png)
+
+Each point is a customer, positioned by recency and frequency, sized by monetary value. Champions cluster in the low-recency / high-frequency / large-bubble corner — just **18.8%** of customers, but **43.3%** of total revenue.
+
+### Revenue per RFM Segment
+
+![Customers and revenue per RFM segment](notebooks/images/rfm_segment_revenue.png)
+
+The Champions segment is far smaller in customer count than segments like "Needs Attention" or "At Risk," yet contributes disproportionately more revenue — the Pareto pattern called out above.
+
+### Cohort Retention Heatmap
+
+![Monthly cohort retention heatmap](notebooks/images/cohort_retention_heatmap.png)
+
+Retention drops off sharply after acquisition month across nearly every cohort — average Month-1 retention is only **~11.4%**, highlighting a clear onboarding/re-engagement opportunity.
+
 ## Project structure
 
 ```
 ecommerce-sales-analytics/
+├── .github/
+│   └── workflows/
+│       └── ci.yml            # GitHub Actions: install deps + run pytest on push/PR to main
 ├── data/
 │   ├── generate_data.py      # synthetic data generator (reproducible, seed=42)
 │   └── transactions.csv      # generated dataset (tracked so the notebook runs out of the box)
@@ -48,7 +87,8 @@ ecommerce-sales-analytics/
 │   └── utils.py              # load_data, compute_rfm, compute_monthly_revenue,
 │                              # compute_cohort_retention, category/region summaries
 ├── notebooks/
-│   └── sales_analysis.ipynb  # main analysis notebook (executed, outputs saved)
+│   ├── sales_analysis.ipynb  # main analysis notebook (executed, outputs saved)
+│   └── images/                # chart PNGs extracted from the notebook's cell outputs
 ├── tests/
 │   └── test_utils.py         # pytest unit tests for src/utils.py
 ├── requirements.txt
